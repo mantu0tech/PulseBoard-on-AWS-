@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseBoard — DevOps Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📊 PulseBoard</h1>
+    <p>Deployed via CodeCommit → CodePipeline → CodeBuild → CodeDeploy → EC2</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Build Info</h2>
+      <p>Version: <span id="version">v1.0.0</span></p>
+      <p>Deployed At: <span id="deployTime"></span></p>
+      <p>Server Status: <span id="status" class="ok">Online</span></p>
+    </section>
+
+    <section class="card">
+      <h2>Pipeline Stages</h2>
+      <ul class="stages">
+        <li>✅ Source — CodeCommit</li>
+        <li>✅ Build — CodeBuild</li>
+        <li>✅ Test — Unit Tests</li>
+        <li>✅ Deploy — CodeDeploy</li>
+        <li>✅ Host — EC2 + Nginx</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Live Clock</h2>
+      <p id="clock" class="clock"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>PulseBoard EC2 CI/CD Practical — AWS Developer Tools Lab</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

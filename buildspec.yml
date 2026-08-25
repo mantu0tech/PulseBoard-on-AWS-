@@ -1,0 +1,30 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Install phase - nothing to install for static site"
+
+  pre_build:
+    commands:
+      - echo "Pre-build phase - running tests"
+      - chmod +x tests/test.sh
+      - ./tests/test.sh
+
+  build:
+    commands:
+      - echo "Build phase - packaging application"
+      - echo "Build started on $(date)"
+
+  post_build:
+    commands:
+      - echo "Post-build phase - build completed on $(date)"
+
+artifacts:
+  files:
+    - index.html
+    - style.css
+    - script.js
+    - appspec.yml
+    - scripts/**/*
+  discard-paths: no
